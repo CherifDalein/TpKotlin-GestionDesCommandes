@@ -16,6 +16,7 @@ import com.example.gestiondescommandes.ui.components.CommandCard
 @Composable
 fun CommandListScreen(
     onCommandClick: (Commande) -> Unit,
+    onOptimizeClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var commandes by remember { mutableStateOf(genererCommandes(15)) }
@@ -25,6 +26,8 @@ fun CommandListScreen(
             .fillMaxSize()
             .padding(16.dp)
     ) {
+
+        // 🔄 Bouton régénérer
         Button(
             onClick = { commandes = genererCommandes(15) },
             modifier = Modifier
@@ -34,9 +37,10 @@ fun CommandListScreen(
             Text("Régénérer la liste")
         }
 
+        // 📋 Liste
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.weight(1f) // 🔥 important pour laisser place au bouton du bas
         ) {
             items(commandes) { commande ->
                 CommandCard(
@@ -44,6 +48,16 @@ fun CommandListScreen(
                     onClick = { onCommandClick(commande) }
                 )
             }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // 🚀 Bouton optimiser
+        Button(
+            onClick = { onOptimizeClick() },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Optimiser l’expédition 🚀")
         }
     }
 }
